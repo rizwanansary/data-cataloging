@@ -1,0 +1,19 @@
+# Large local assets and tooling dirs that the Vercel build does not need.
+# Keeping these out of the upload keeps deploys fast and reliable.
+
+demo-video/
+ios/
+
+# Build output — Vercel runs its own build.
+dist/
+
+# Local agent/session tooling.
+.claude/
+.codex/
+.agents/
+.specstory/
+
+# Local env files (Vercel injects env vars from project settings).
+.env
+.env.*
+!.env.example

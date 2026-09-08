@@ -1,0 +1,10 @@
+{
+  "api_key": "path...",
+  "base_id": "app..",
+  "table_name": "Bookmarks",
+  "url_field": "Link",
+  "typecast": true,
+  "requests_per_second": 5.0,
+  "max_retries": 3,
+  "timeout": 30
+}

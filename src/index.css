@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 220 24% 10%;
+    --foreground: 210 20% 96%;
+
+    --card: 222 22% 14%;
+    --card-foreground: 210 20% 96%;
+
+    --popover: 222 22% 14%;
+    --popover-foreground: 210 20% 96%;
+
+    --primary: 160 84% 42%;
+    --primary-foreground: 222 40% 10%;
+
+    --secondary: 220 16% 20%;
+    --secondary-foreground: 210 20% 96%;
+
+    --muted: 221 16% 18%;
+    --muted-foreground: 215 14% 72%;
+
+    --accent: 190 95% 58%;
+    --accent-foreground: 222 40% 10%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 13% 26%;
+    --border-subtle: hsl(220 18% 28% / 0.65);
+    --input: 220 13% 26%;
+    --ring: 190 95% 58%;
+    --panel: 220 20% 12%;
+
+    --radius: 0.75rem;
+
+    --shadow-drawer: 0 0 0 1px hsl(220 22% 24% / 0.8), 0 18px 40px hsl(222 48% 4% / 0.45);
+    --shadow-stage: 0 24px 80px hsl(222 48% 4% / 0.35);
+
+    --sidebar-background: 222 22% 14%;
+    --sidebar-foreground: 210 20% 96%;
+    --sidebar-primary: 160 84% 42%;
+    --sidebar-primary-foreground: 222 40% 10%;
+    --sidebar-accent: 220 16% 20%;
+    --sidebar-accent-foreground: 210 20% 96%;
+    --sidebar-border: 220 13% 26%;
+    --sidebar-ring: 190 95% 58%;
+  }
+}
+
+@font-face {
+  font-family: 'Geist Sans';
+  src: local('-apple-system'), local('BlinkMacSystemFont'), local('Segoe UI');
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    background-image: radial-gradient(circle at top, hsl(var(--secondary)) 0%, hsl(var(--background)) 55%);
+  }
+}
+
+/*
+ * Extension `popup.html` (`html.data-catalog-extension-popup`).
+ * Curation opens this page via `chrome.windows.create` at DEFAULT_POPUP_BOUNDS.
+ * If this HTML were ever used as the toolbar `default_popup`, Chrome would clamp to 800×600.
+ */
+html.data-catalog-extension-popup,
+html.data-catalog-extension-popup body {
+  width: 100%;
+  height: 100%;
+  min-width: 600px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+html.data-catalog-extension-popup body {
+  /* Single surface with UI (no outer “frame” behind the drawer card). */
+  background: hsl(var(--card));
+  background-image: none;
+}
+
+html.data-catalog-extension-popup #root {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
